@@ -11,4 +11,8 @@ class Product < ApplicationRecord
   def self.ransackable_attributes(auth_object = nil)
     [ "created_at", "description", "id", "name", "price", "stock_quantity", "updated_at" ]
   end
+
+  def self.ransackable_associations(auth_object = nil)
+    [ "category", "order_details", "orders" ]
+  end
 end
