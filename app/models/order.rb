@@ -5,4 +5,8 @@ class Order < ApplicationRecord
 
   validates :total_amount, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :total_amount, numericality: true
+
+  def self.ransackable_attributes(auth_object = nil)
+    [ "created_at", "id", "order_date", "total_amount", "updated_at" ]
+  end
 end
