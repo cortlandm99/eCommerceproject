@@ -3,10 +3,12 @@ class Product < ApplicationRecord
   has_many :order_details
   has_many :orders, through: :order_details
 
+  has_one_attached :image
+
   validates :name, :description, :price, :stock_quantity, presence: true
   validates :price, numericality: { greater_than_or_equal_to: 0 }
   validates :price, numericality: true
-  validates :stock_quantity, numericality: { is_integer: true, greater_than_or_equal_to: 0 }
+  validates :stock_quantity, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   def self.ransackable_attributes(auth_object = nil)
     [ "created_at", "description", "id", "name", "price", "stock_quantity", "updated_at" ]
