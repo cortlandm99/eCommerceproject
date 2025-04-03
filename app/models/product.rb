@@ -1,5 +1,5 @@
 class Product < ApplicationRecord
-  belongs_to :category
+  belongs_to :category, foreign_key: :id
   has_many :order_details
   has_many :orders, through: :order_details
 
