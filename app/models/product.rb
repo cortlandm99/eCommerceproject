@@ -2,4 +2,9 @@ class Product < ApplicationRecord
   belongs_to :category
   has_many :order_details
   has_many :orders, through: :order_details
+
+  validates :name, :description, :price, :stock_quantity, presence: true
+  validates :price, numericality: { greater_than_or_equal_to: 0 }
+  validates :price, numericality: true
+  validates :stock_quantity, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 end
