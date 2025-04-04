@@ -1,0 +1,6 @@
+<h2>Featured Products</h2>
+<ul>
+  <% @featured_products.each do |product| %>
+    <li><%= product.name %> - $<%= product.price %></li>
+  <% end %>
+</ul>

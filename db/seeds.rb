@@ -14,10 +14,10 @@ end
 
 puts "Products created for #{Category.count} categories!"
 
-StaticPage.find_or_create_by(title: "About") do |page|
-  page.content = "Welcome to the About page!"
-end
+# StaticPage.find_or_create_by(title: "About") do |page|
+#   page.content = "Welcome to the About page!"
+# end
 
-StaticPage.find_or_create_by(title: "Contact") do |page|
-  page.content = "Welcome to the Contact page!"
-end
+# StaticPage.find_or_create_by(title: "Contact") do |page|
+#   page.content = "Welcome to the Contact page!"
+# end

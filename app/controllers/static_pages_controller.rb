@@ -1,8 +1,16 @@
 class StaticPagesController < ApplicationController
+  def home
+    @featured_products = Product.all
+  end
+
   def about
+    @static_page = StaticPage.find_by(title: "About")
+    render :about if @static_page
   end
 
   def contact
+    @static_page = StaticPage.find_by(title: "Contact")
+    render :contact if @static_page
   end
 
   def show

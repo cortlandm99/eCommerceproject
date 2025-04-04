@@ -1,19 +1,16 @@
-ActiveAdmin.register StaticPage do
-  permit_params :title, :content
+class StaticPage < ApplicationRecord
+  validates :title, presence: true, uniqueness: true
+  validates :content, presence: true
 
-  form do |f|
-    f.inputs do
-      f.input :title, input_html: { readonly: true }
-      f.input :content
-    end
-    f.actions
+  def self.about_page
+    find_by(title: "About")
   end
 
-  index do
-    selectable_column
-    id_column
-    column :title
-    column :content
-    actions
+  def self.contact_page
+    find_by(title: "Contact")
+  end
+
+  def self.ransackable_attributes(auth_object = nil)
+    [ "content", "created_at", "id", "id_value", "title", "updated_at" ]
   end
 end
