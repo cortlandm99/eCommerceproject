@@ -1,5 +1,5 @@
 ActiveAdmin.register Product do
-  permit_params :name, :description, :price, :stock_quantity, :category_id
+  permit_params :name, :description, :price, :stock_quantity, :category_id, :image
 
   remove_filter :image_attachment, :image_blob
 

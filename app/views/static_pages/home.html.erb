@@ -1,6 +1,13 @@
 <h2>Featured Products</h2>
 <ul>
   <% @featured_products.each do |product| %>
-    <li><%= product.name %> - $<%= product.price %></li>
+    <li>
+      <strong><%= product.name %></strong> - $<%= product.price %><br>
+      <% if product.image.attached? %>
+        <%= image_tag product.image, size: "150x150" %>
+      <% else %>
+        <p>No image available</p>
+      <% end %>
+    </li>
   <% end %>
 </ul>
