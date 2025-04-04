@@ -1,2 +1,19 @@
-class StaticPage < ApplicationRecord
+ActiveAdmin.register StaticPage do
+  permit_params :title, :content
+
+  form do |f|
+    f.inputs do
+      f.input :title, input_html: { readonly: true }
+      f.input :content
+    end
+    f.actions
+  end
+
+  index do
+    selectable_column
+    id_column
+    column :title
+    column :content
+    actions
+  end
 end
