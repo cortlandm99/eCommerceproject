@@ -1,6 +1,6 @@
 class StaticPagesController < ApplicationController
   def home
-    @featured_products = Product.all
+    @featured_products = Product.page(params[:page]).per(10)
   end
 
   def about
