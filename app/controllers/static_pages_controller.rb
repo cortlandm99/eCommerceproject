@@ -1,6 +1,7 @@
 class StaticPagesController < ApplicationController
   def home
     @featured_products = Product.page(params[:page]).per(10)
+    @categories = Category.includes(:products)
   end
 
   def about

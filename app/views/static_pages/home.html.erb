@@ -15,3 +15,24 @@
 <div>
   <%= paginate @featured_products %>
 </div>
+
+<h2>Browse by Categories</h2>
+<ul>
+  <% @categories.each do |category| %>
+    <li>
+      <h3><%= category.category %></h3>
+      <ul>
+        <% category.products.each do |product| %>
+          <li>
+            <strong><%= link_to product.name, product %></strong> - $<%= product.price %><br>
+            <% if product.image.attached? %>
+              <%= image_tag product.image, size: "100x100" %>
+            <% else %>
+              <p>No image available</p>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </li>
+  <% end %>
+</ul>
