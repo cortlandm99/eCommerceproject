@@ -8,8 +8,15 @@ class ProductsController < ApplicationController
   end
 
   def search_results
-    @query = params[:query]
-    @products = Product.where("name LIKE ? OR description LIKE ?", "%#{@query}%", "%#{@query}%")
+    @products = Product.all
+
+    if params[:query].present?
+      @products = @products.where("title LIKE ? OR description LIKE ?", "%#{params[:query]}%", "%#{params[:query]}%")
+    end
+
+    if params[:category_id].present?
+      @products = @products.where(category_id: params[:category_id])
+    end
 
     @products = @products.page(params[:page]).per(9)
   end
