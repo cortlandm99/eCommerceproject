@@ -1,0 +1,22 @@
+<div class="column is-one-third">
+  <div class="card product">
+    <div class="card-content">
+      <h1 class="title is-4">
+        <% if name_is_link %>
+          <%= link_to product.name, product %>
+        <% end %>
+      </h1>
+        <% if product.image.present? %>
+          <div class="card-image">
+            <figure class="image is-4by3">
+              <%= image_tag product.image, size: "150x120"%>
+            </figure>
+          </div>
+        <% end %>
+      <ul>
+        <li><strong>Price:</strong> <%= product.price %></li>
+        <li><strong>Description:</strong> <%= product.description %></li>
+      </ul>
+    </div>
+  </div>
+</div>

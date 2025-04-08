@@ -1,2 +1,26 @@
-<h1>Products#index</h1>
-<p>Find me in app/views/products/index.html.erb</p>
+<h1 class="title has-text-centered">Our Products</h1>
+
+<div class="columns is-multiline">
+  <% @products.each do |product| %>
+    <div class="column is-one-third">
+      <div class="card">
+        <div class="card-image">
+        <div class="card-content">
+          <h2 class="title is-4">
+            <%= link_to product.name, product %>
+          </h2>
+          <ul>
+            <% if product.image.attached? %>
+              <%= image_tag product.image, size: "150x120" %>
+            <% else %>
+              <p>No image available</p>
+            <% end %>
+            <li><strong>Price:</strong> <%= product.price %></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= paginate @products %>

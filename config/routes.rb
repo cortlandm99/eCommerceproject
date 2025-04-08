@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   get "products/show"
   get "categories/index"
   get "categories/show"
-  root "static_pages#home"
+  root "products#index"
   get "about", to: "static_pages#about"
   get "contact", to: "static_pages#contact"
 
