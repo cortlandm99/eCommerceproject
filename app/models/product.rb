@@ -17,4 +17,16 @@ class Product < ApplicationRecord
   def self.ransackable_associations(auth_object = nil)
     [ "category", "order_details", "orders" ]
   end
+
+  def self.new_products
+    where("created_at >= ?", 3.days.ago)
+  end
+
+  def self.recently_updated
+    where("updated_at >= ?", 3.days.ago).where.not("created_at >= ?", 3.days.ago)
+  end
+
+  def self.on_sale
+    where("price < ?", 100)
+  end
 end

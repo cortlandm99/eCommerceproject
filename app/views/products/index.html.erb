@@ -1,5 +1,11 @@
 <h1 class="title has-text-centered">Our Products</h1>
 
+<div>
+  <%= link_to "On Sale", root_path(filter: "on_sale") %> |
+  <%= link_to "New Arrivals", root_path(filter: "new") %> |
+  <%= link_to "Recently Updated", root_path(filter: "recently_updated") %>
+</div>
+
 <div class="columns is-multiline">
   <% @products.each do |product| %>
     <div class="column is-one-third">
@@ -15,7 +21,7 @@
             <% else %>
               <p>No image available</p>
             <% end %>
-            <li><strong>Price:</strong> <%= product.price %></li>
+            <li><strong>Price:</strong> $<%= product.price %></li>
           </ul>
         </div>
       </div>
