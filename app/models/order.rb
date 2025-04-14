@@ -7,7 +7,7 @@ class Order < ApplicationRecord
   validates :total_amount, numericality: true
 
   def self.ransackable_attributes(auth_object = nil)
-    [ "created_at", "id", "order_date", "total_amount", "updated_at" ]
+    [ "created_at", "id", "order_date", "total_amount", "updated_at", "stripe_payment_id" ]
   end
 
   def self.ransackable_associations(auth_object = nil)
