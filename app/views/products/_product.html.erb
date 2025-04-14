@@ -17,6 +17,10 @@
         <li><strong>Price:</strong> $<%= product.price %></li>
         <li><strong>Description:</strong> <%= product.description %></li>
       </ul>
+      <%= form_with url: checkout_create_path, method: :post do %>
+        <%= hidden_field_tag(:product_id, product.id, autocomplete: "off") %>
+        <%= button_tag "Buy Now!" %>
+      <% end %>
     </div>
   </div>
 </div>
