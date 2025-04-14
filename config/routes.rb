@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "checkout/cancel"
+  get "checkout/success"
+  get "checkout/index"
+  get "checkout/show"
   get "products/index"
   get "products/show"
   get "categories/index"
