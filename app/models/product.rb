@@ -23,7 +23,7 @@ class Product < ApplicationRecord
   end
 
   def self.recently_updated
-    where("updated_at >= ?", 3.days.ago).where.not("created_at >= ?", 3.days.ago)
+    where("updated_at >= ?", 3.days.ago)
   end
 
   def self.on_sale
