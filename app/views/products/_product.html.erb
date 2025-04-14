@@ -2,24 +2,18 @@
   <div class="card product">
     <div class="card-content">
       <h1 class="title is-4">
-        <% if name_is_link %>
-          <%= link_to product.name, product %>
-        <% end %>
+        <%= product.name %>
       </h1>
         <% if product.image.present? %>
-          <div class="card-image">
-            <figure class="image is-4by3">
-              <%= image_tag product.image, size: "150x120"%>
-            </figure>
-          </div>
+          <p><%= image_tag product.image.variant(resize_to_limit: [285, 285]).processed  %></p>
         <% end %>
       <ul>
-        <li><strong>Price:</strong> $<%= product.price %></li>
+        <li><strong>Price:</strong> <%= number_to_currency product.price / 100.0 %></li>
         <li><strong>Description:</strong> <%= product.description %></li>
       </ul>
       <%= form_with url: checkout_create_path, method: :post do %>
         <%= hidden_field_tag(:product_id, product.id, autocomplete: "off") %>
-        <%= button_tag "Buy Now!" %>
+        <%= button_tag "Buy Now!", data: { turbo: false } %>
       <% end %>
     </div>
   </div>

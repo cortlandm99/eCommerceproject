@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_04_030618) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_14_212008) do
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
     t.text "body"
@@ -89,7 +89,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_04_030618) do
 
   create_table "orders", force: :cascade do |t|
     t.datetime "order_date"
-    t.decimal "total_amount"
+    t.integer "total_amount"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -97,7 +97,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_04_030618) do
   create_table "products", force: :cascade do |t|
     t.string "name"
     t.text "description"
-    t.decimal "price"
+    t.integer "price"
     t.integer "stock_quantity"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
