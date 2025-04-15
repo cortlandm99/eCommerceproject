@@ -40,3 +40,16 @@ class CheckoutController < ApplicationController
     # Something went wrong!
   end
 end
+
+# to do:
+# create a cart
+# let users edit quantity of items / add or remove items
+# when a payment is successful, redirect to invoice on success page
+# store stripe customer id (email in this case) to customer table, and transaction id to both order and customer table
+# try to access stripe api to store customer id in customer table and order id in both order and customer table [need to add stripe_payment_id to customers table]
+# when payment is successful:
+# check if customer has been created already
+# if so, run code which pulls the name on card and email from stripe
+# if not, run code which pulls name on card and email from stripe, but stores it as a new entry in the db under customers
+# store transaction id in order table and customer table
+# also then redirect to success page which will show an invoice
