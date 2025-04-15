@@ -7,10 +7,10 @@ class ApplicationController < ActionController::Base
   private
 
   def initialize_session
-    session[:cart] ||= []
+    session[:cart] ||= {}
   end
 
   def cart
-    Product.find(session[:cart])
+    session[:cart].map { |product_id, quantity| [ Product.find(product_id.to_i), quantity ] }
   end
 end

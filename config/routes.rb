@@ -11,7 +11,8 @@ Rails.application.routes.draw do
   get "about", to: "static_pages#about"
   get "contact", to: "static_pages#contact"
 
-  resources :cart, only: [ :create, :destroy ]
+  resources :cart, only: [ :create, :destroy, :update ]
+
   scope "/checkout" do
     post "create", to: "checkout#create", as: "checkout_create"
     # get "success", to: "checkout#success", as: "checkout_success"

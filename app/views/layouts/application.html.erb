@@ -57,8 +57,16 @@
       <% if cart.present? %>
         <sup><%= cart.size %></sup>
         <ul>
-          <% cart.each do |product| %>
+          <% cart.each do |product, quantity| %>
+            <% product = Product.find(product.id) %>
             <%= button_to 'X', cart_path(product), method: :delete %> <%= product.name %>
+
+            <%= form_with url: cart_path(product), method: :patch do %>
+              <%= number_field_tag :quantity, quantity, min: 1 %>
+              <%= submit_tag "Update" %>
+            <% end %>
+
+            (Qty: <%= quantity %>)
           <% end %>
         </ul>
       <% end %>
