@@ -60,7 +60,7 @@ class CheckoutController < ApplicationController
       )
 
       session[:cart].each do |product_id, quantity|
-        OrderDetail.create!(order: order, product_id: product_id.to_i, quantity: quantity)
+        OrderDetail.create!(order_id: order.id, product_id: product_id.to_i, quantity: quantity)
       end
 
       session[:cart] = {}
