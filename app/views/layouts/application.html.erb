@@ -66,7 +66,13 @@
               <%= submit_tag "Update" %>
             <% end %>
 
-            (Qty: <%= quantity %>)
+            (Qty: <%= quantity %>) Price: <%= number_to_currency(( product.price * quantity ) / 100) %>
+            <%= form_with url: checkout_create_path, method: :post, data: { turbo: false } do %>
+              <% cart.each do |product, quantity| %>
+                <%= hidden_field_tag "product_ids[]", product.id %>
+              <% end %>
+              <%= button_tag "Proceed to Checkout" %>
+            <% end %>
           <% end %>
         </ul>
       <% end %>
