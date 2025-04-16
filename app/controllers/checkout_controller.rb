@@ -40,7 +40,35 @@ class CheckoutController < ApplicationController
   end
 
   def success
-    # We go here if the payment succeeded!
+    stripe_session = Stripe::Checkout::Session.retrieve(params[:session_id])
+
+    if stripe_session.payment_status == "paid"
+      customer_email = stripe_session.customer_details.email
+
+      customer = Customer.find_or_create_by!(email: customer_email) do |c|
+        c.name = stripe_session.customer_details.name || "Guest"
+        c.password = SecureRandom.hex(10)
+        c.address = "Not Provided"
+        c.phone_number = "N/A"
+      end
+
+      order = Order.create!(
+        customer_id: customer.id,
+        total_amount: stripe_session.amount_total / 100,
+        order_date: Time.current,
+        stripe_payment_id: stripe_session.payment_intent
+      )
+
+      session[:cart].each do |product_id, quantity|
+        OrderDetail.create!(order: order, product_id: product_id.to_i, quantity: quantity)
+      end
+
+      session[:cart] = {}
+
+      flash[:notice] = "Payment successful! Order ID: #{order.id}"
+    end
+
+    redirect_to root_path
   end
 
   def cancel
