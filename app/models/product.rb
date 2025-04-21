@@ -26,7 +26,6 @@ class Product < ApplicationRecord
     where("updated_at >= ? AND updated_at != created_at", 3.days.ago)
   end
 
-
   def self.on_sale
     where("price < ?", 40000)
   end
