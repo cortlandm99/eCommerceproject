@@ -8,8 +8,20 @@ class ApplicationController < ActionController::Base
   protected
 
   def configure_permitted_params
-    devise_parameter_sanitizer.permit(:sign_up, keys: [ :name, :address, :phone_number ])
-    devise_parameter_sanitizer.permit(:account_update, keys: [ :name, :address, :phone_number ])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :name, :address, :phone_number, :email, :password, :password_confirmation ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :name, :address, :phone_number, :email, :password, :password_confirmation ])
+  end
+
+  def after_sign_in_path_for(resource)
+    root_path
+  end
+
+  def after_sign_out_path_for(resource)
+    root_path
+  end
+
+  def after_sign_up_path_for(resource)
+    new_customer_session_path
   end
 
   private

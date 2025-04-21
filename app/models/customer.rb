@@ -9,6 +9,9 @@ class Customer < ApplicationRecord
   end
 
   def self.ransackable_attributes(auth_object = nil)
-    [ "address", "created_at", "email", "id", "name", "password", "phone_number", "updated_at" ]
+    [ "address", "created_at", "email", "id", "name",
+    "password", "phone_number", "updated_at",
+    "reset_password_token_cont", "reset_password_token_eq", "reset_password_token_start",
+    "reset_password_token_end" ]
   end
 end

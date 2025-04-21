@@ -23,6 +23,13 @@
       <%= link_to 'Contact', contact_path %>
     </nav>
 
+    <%- if customer_signed_in? %>
+      <%= button_to "Logout", destroy_customer_session_path, method: :delete, data: { turbo: false } %>
+    <% else %>
+      <%= link_to "Log in", new_customer_session_path(format: :html), data: { turbo: false } %>
+      <%= link_to "Sign up", new_customer_registration_path(format: :html), data: { turbo: false } %>
+    <% end %>
+
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
