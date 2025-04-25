@@ -1,12 +1,20 @@
 <div class="column is-one-third">
-  <div class="card product">
+  <div class="card">
+    <div class="card-image">
+      <% if product.image.present? %>
+        <figure class="image is-square">
+          <%= image_tag product.image.variant(resize_to_limit: [285, 285]).processed %>
+        </figure>
+      <% end %>
+    </div>
     <div class="card-content">
       <h1 class="title is-4">
-        <%= product.name %>
-      </h1>
-        <% if product.image.present? %>
-          <p><%= image_tag product.image.variant(resize_to_limit: [285, 285]).processed  %></p>
+        <% if name_is_link %>
+          <%= link_to product.name, product %>
+        <% else %>
+          <%= product.name %>
         <% end %>
+      </h1>
       <ul>
         <li><strong>Price:</strong> <%= number_to_currency product.price / 100.0 %></li>
         <li><strong>Description:</strong> <%= product.description %></li>
