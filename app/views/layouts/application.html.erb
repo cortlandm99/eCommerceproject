@@ -17,84 +17,90 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <nav>
-      <%= link_to 'Home', root_path %>
-      <%= link_to 'About', about_path %>
-      <%= link_to 'Contact', contact_path %>
-    </nav>
-
-    <%- if customer_signed_in? %>
-      <%= button_to "Logout", destroy_customer_session_path, method: :delete, data: { turbo: false } %>
-    <% else %>
-      <%= link_to "Log in", new_customer_session_path(format: :html), data: { turbo: false } %>
-      <%= link_to "Sign up", new_customer_registration_path(format: :html), data: { turbo: false } %>
-    <% end %>
-
     <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-<section class="section">
-  <nav class="navbar">
-    <div class="navbar-menu">
-      <%= link_to "All Products", root_path, class: "navbar-item" %>
-      <% Category.all.each do |category| %>
-        <%= link_to category.category, root_path(category_id: category.id), class: "navbar-item" %>
-      <% end %>
-    </div>
-  </nav>
-</section>
-
-<section class="section">
-  <h1 class="title"><%= link_to 'EcoNest', root_path %></h1>
-  <h2 class="subtitle">For sustainable living.</h2>
-  <%= form_with(url: search_results_products_path, method: "get", local: true) do %>
-    <%= label_tag(:query, "Search for:") %>
-    <%= text_field_tag(:query) %>
-    <%= label_tag(:category, "Category:") %>
-    <%= select_tag(:category_id, options_from_collection_for_select(Category.all, :id, :category), include_blank: "All Categories") %>
-    <%= submit_tag("Search") %>
-  <% end %>
-</section>
-<nav>
-  <ul>
-    <li>
-      Cart
-      <% if cart.present? %>
-        <sup><%= cart.size %></sup>
-        <ul>
-          <% cart.each do |product, quantity| %>
-            <% product = Product.find(product.id) %>
-            <%= button_to 'X', cart_path(product), method: :delete %> <%= product.name %>
-
-            <%= form_with url: cart_path(product), method: :patch do %>
-              <%= number_field_tag :quantity, quantity, min: 1 %>
-              <%= submit_tag "Update" %>
-            <% end %>
-
-            (Qty: <%= quantity %>) Price: <%= number_to_currency(( product.price * quantity ) / 100) %>
-            <%= form_with url: checkout_create_path, method: :post, data: { turbo: false } do %>
-              <% cart.each do |product, quantity| %>
-                <%= hidden_field_tag "product_ids[]", product.id %>
-              <% end %>
-              <%= button_tag "Proceed to Checkout" %>
-            <% end %>
-          <% end %>
-        </ul>
-      <% end %>
-    </li>
-  </ul>
-</nav>
-<section class="section">
-  <h3>
-    <% flash.each do |type, msg| %>
-      <div>
-        <%= msg %>
+  <section class="section">
+    <nav class="navbar is-primary">
+      <div class="navbar-brand">
+        <%= link_to 'EcoNest', root_path, class: "navbar-item has-text-white" %>
       </div>
-    <% end %>
-  </h3>
-  <%= yield %>
-</section>
+      <div class="navbar-menu">
+        <div class="navbar-start">
+          <%= link_to "Home", root_path, class: "navbar-item" %>
+          <%= link_to "About", about_path, class: "navbar-item" %>
+          <%= link_to "Contact", contact_path, class: "navbar-item" %>
+        </div>
+        <div class="navbar-end">
+          <% if customer_signed_in? %>
+            <%= button_to "Logout", destroy_customer_session_path, method: :delete, class: "button is-light", data: { turbo: false } %>
+          <% else %>
+            <%= link_to "Log in", new_customer_session_path(format: :html), class: "button is-light", data: { turbo: false } %>
+            <%= link_to "Sign up", new_customer_registration_path(format: :html), class: "button is-primary", data: { turbo: false } %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+  </section>
 
+  <section class="section">
+    <nav class="navbar is-secondary">
+      <div class="navbar-brand">
+        <%= link_to "All Products", root_path, class: "navbar-item" %>
+        <% Category.all.each do |category| %>
+          <%= link_to category.category, root_path(category_id: category.id), class: "navbar-item" %>
+        <% end %>
+      </div>
+      <section class="section">
+        <%= form_with(url: search_results_products_path, method: "get", local: true) do %>
+          <%= label_tag(:query, "Search for:") %>
+          <%= text_field_tag(:query) %>
+          <%= label_tag(:category, "Category:") %>
+          <%= select_tag(:category_id, options_from_collection_for_select(Category.all, :id, :category), include_blank: "All Categories") %>
+          <%= submit_tag("Search") %>
+        <% end %>
+      </section>
+      <ul>
+        <li>
+          Cart
+          <% if cart.present? %>
+            <sup><%= cart.size %></sup>
+            <ul>
+              <% cart.each do |product, quantity| %>
+                <% product = Product.find(product.id) %>
+                <%= button_to 'X', cart_path(product), method: :delete %> <%= product.name %>
+
+                <%= form_with url: cart_path(product), method: :patch do %>
+                  <%= number_field_tag :quantity, quantity, min: 1 %>
+                  <%= submit_tag "Update" %>
+                <% end %>
+
+                (Qty: <%= quantity %>) Price: <%= number_to_currency(( product.price * quantity ) / 100) %>
+                <%= form_with url: checkout_create_path, method: :post, data: { turbo: false } do %>
+                  <% cart.each do |product, quantity| %>
+                    <%= hidden_field_tag "product_ids[]", product.id %>
+                  <% end %>
+                  <%= button_tag "Proceed to Checkout" %>
+                <% end %>
+              <% end %>
+            </ul>
+          <% end %>
+        </li>
+      </ul>
+    </nav>
+  </section>
+
+  <section class="section">
+    <h3>
+      <% flash.each do |type, msg| %>
+        <div>
+          <%= msg %>
+        </div>
+      <% end %>
+    </h3>
+    <%= yield %>
+  </section>
 </html>
